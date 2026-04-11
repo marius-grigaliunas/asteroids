@@ -35,6 +35,7 @@ uv run main.py
 The project was started by following the backend developer course on Boot.dev.
 
 #### ideas to improve it - still working on it
+- [x] create a menu
 - Add a scoring system
 - Implement multiple lives and respawning
 - Add an explosion effect for the asteroids

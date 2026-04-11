@@ -5,34 +5,18 @@ from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state, log_event
+from menu_screen import menu_screen
 from play_state import play_state
 from player import Player
 from shot import Shot
 
-title_font = pygame.font.Font(None, 72)
-menu_font =  pygame.font.Font(None, 36)
-
-title = title_font.render("ASTEROIDS", True, "white")
-title_rect = title.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 4))
-options = ["Play - ENTER", "Quit - ESC"]
-start_y = SCREEN_HEIGHT // 2
-line_height = 50
-
-def menu_screen(screen, clock):
-    
-    while(True):
-        screen.fill("black")
-
-        screen.blit(title, title_rect)
-        
-        for i, label in enumerate(options):
-            surf = menu_font.render(label, True, (200, 200, 200))
-            rect = surf.get_rect(center=(SCREEN_WIDTH // 2, start_y + i * line_height))
-            screen.blit(surf, rect)
-
-        pygame.display.flip()
-
 def main():
+
+    menu_state = True
+    game_state = False
+    game_over = False
+
+    quit_game = False
 
     pygame.init()
 
@@ -54,10 +38,35 @@ def main():
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
     asteroid_field = AsteroidField()
 
-    menu_screen(screen, clock)
+    while(not quit_game):
+        screen.fill("black")
+        keys = pygame.key.get_pressed()
 
-    # play_state(screen, clock, player, asteroids, shots, updatable, drawable)
+        if keys[pygame.K_ESCAPE]:
+            quit_game = True
+            # return
+        if keys[pygame.K_RETURN]:
 
+            menu_state = False
+            game_over = False
+            game_state = True
+        
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return
+    
+        if menu_state:
+            menu_screen(screen, clock)
+        
+        if game_state:
+            game_over = play_state(screen, player, asteroids, shots, updatable, drawable, dtime)
+
+        if game_over:
+            menu_state = True
+            game_state = False
+
+        dtime = clock.tick(60) / 1000  # pyright: ignore[reportUndefinedVariable]
+        pygame.display.flip()
 
 if __name__ == "__main__":
     main()
