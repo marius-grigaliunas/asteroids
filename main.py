@@ -46,6 +46,13 @@ def main():
             quit_game = True
             # return
         if keys[pygame.K_RETURN]:
+            updatable.empty()
+            drawable.empty()
+            asteroids.empty()
+            shots.empty()
+
+            player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
+            asteroid_field = AsteroidField()
 
             menu_state = False
             game_over = False
